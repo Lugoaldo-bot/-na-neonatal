@@ -16,6 +16,7 @@
   --navy:#0a3d62;--navy2:#1a5276;--blue:#2980b9;--blue-light:#d6eaf8;
   --red:#c0392b;--red-light:#fdf0ee;--orange:#d35400;--orange-light:#fef5ec;
   --green:#1e8449;--green-light:#eafaf1;--yellow:#b7950b;--yellow-light:#fefde7;
+  --purple:#6c3483;--purple-light:#f4ecf7;
   --bg:#f0f4f8;--surface:#ffffff;--text:#0d1b2a;--text2:#4a5568;--text3:#8a9bb0;
   --border:#dde3ea;--radius:14px;--radius-sm:10px;
   --shadow:0 2px 12px rgba(10,61,98,.10);
@@ -37,23 +38,39 @@ html,body{height:100%;background:var(--bg);font-family:'Plus Jakarta Sans',sans-
 .card-icon{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
 .card-icon.blue{background:var(--blue-light)}.card-icon.red{background:var(--red-light)}
 .card-icon.green{background:var(--green-light)}.card-icon.orange{background:var(--orange-light)}
+.card-icon.purple{background:var(--purple-light)}
 .card-title{font-size:13px;font-weight:700;color:var(--text);letter-spacing:.01em}
 .card-sub{font-size:11px;color:var(--text3);margin-top:1px}
 .field{margin-bottom:14px}.field:last-child{margin-bottom:0}
 label{display:block;font-size:12px;font-weight:600;color:var(--text2);margin-bottom:6px;letter-spacing:.02em}
 .input-wrap{position:relative}
-input[type=number],select{width:100%;height:50px;border:1.5px solid var(--border);border-radius:var(--radius-sm);padding:0 52px 0 14px;font-size:16px;font-family:'Plus Jakarta Sans',sans-serif;color:var(--text);background:var(--bg);appearance:none;-webkit-appearance:none;transition:border-color .2s,box-shadow .2s}
-input[type=number]:focus,select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(41,128,185,.15);background:#fff}
+input[type=number]{width:100%;height:50px;border:1.5px solid var(--border);border-radius:var(--radius-sm);padding:0 52px 0 14px;font-size:16px;font-family:'Plus Jakarta Sans',sans-serif;color:var(--text);background:var(--bg);appearance:none;-webkit-appearance:none;transition:border-color .2s,box-shadow .2s}
+input[type=number]:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(41,128,185,.15);background:#fff}
 .unit{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:11px;font-weight:600;color:var(--text3);pointer-events:none}
 .hint{font-size:11px;color:var(--text3);margin-top:5px}
+ 
+/* TOGGLE BUTTONS */
 .toggle-row{display:flex;gap:8px}
-.toggle-btn{flex:1;height:44px;border:1.5px solid var(--border);border-radius:var(--radius-sm);background:var(--bg);font-size:14px;font-weight:600;color:var(--text2);cursor:pointer;transition:all .2s}
+.toggle-btn{flex:1;height:44px;border:1.5px solid var(--border);border-radius:var(--radius-sm);background:var(--bg);font-size:13px;font-weight:600;color:var(--text2);cursor:pointer;transition:all .2s;padding:0 6px;line-height:1.3;display:flex;align-items:center;justify-content:center;text-align:center}
 .toggle-btn.active{border-color:var(--navy);background:var(--navy);color:#fff}
+.toggle-btn.active-green{border-color:var(--green);background:var(--green);color:#fff}
+.toggle-btn.active-purple{border-color:var(--purple);background:var(--purple);color:#fff}
+ 
+/* SOLUTION SELECTOR — 3 options */
+.sol-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.sol-btn{height:64px;border:1.5px solid var(--border);border-radius:var(--radius-sm);background:var(--bg);font-size:12px;font-weight:700;color:var(--text2);cursor:pointer;transition:all .2s;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px 4px;text-align:center;line-height:1.2}
+.sol-btn .sol-emoji{font-size:18px}
+.sol-btn.active{border-color:var(--navy);background:var(--navy);color:#fff}
+.sol-btn-desc{font-size:10px;font-weight:400;opacity:.75;margin-top:1px}
+ 
+/* FAB */
 .fab{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;padding:12px 16px env(safe-area-inset-bottom,12px);background:var(--surface);border-top:1px solid var(--border);z-index:200}
 .btn-calc{width:100%;height:52px;background:var(--navy);color:#fff;border:none;border-radius:var(--radius-sm);font-size:16px;font-weight:700;font-family:'Plus Jakarta Sans',sans-serif;cursor:pointer;letter-spacing:.01em;transition:opacity .15s,transform .1s;display:flex;align-items:center;justify-content:center;gap:8px}
 .btn-calc:active{opacity:.9;transform:scale(.99)}
 .btn-calc.secondary{background:transparent;border:1.5px solid var(--border);color:var(--text2);height:44px;font-size:14px}
 .results{display:none}
+ 
+/* ALERTS */
 .alert{border-radius:var(--radius-sm);padding:12px 14px;font-size:13px;margin-bottom:10px;line-height:1.6;display:flex;gap:10px;align-items:flex-start}
 .alert-icon{font-size:18px;flex-shrink:0;margin-top:1px}
 .alert-body strong{display:block;font-size:13px;font-weight:700;margin-bottom:2px}
@@ -62,13 +79,19 @@ input[type=number]:focus,select:focus{outline:none;border-color:var(--blue);box-
 .alert.warn{background:var(--yellow-light);color:var(--yellow)}
 .alert.info{background:var(--blue-light);color:var(--navy2)}
 .alert.success{background:var(--green-light);color:var(--green)}
+ 
+/* METRICS */
 .metrics{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:4px}
 .metric{background:var(--bg);border-radius:var(--radius-sm);padding:12px 14px;border:1px solid var(--border)}
 .metric-label{font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
 .metric-val{font-size:22px;font-weight:700;color:var(--navy);line-height:1}
 .metric-unit{font-size:11px;color:var(--text2);font-weight:500;margin-left:2px}
 .metric.full{grid-column:1/-1}
+ 
+/* DAY CARD */
 .day-card{background:var(--navy);border-radius:var(--radius);padding:14px 16px;margin-bottom:10px;color:#fff}
+.day-card.green-theme{background:var(--green)}
+.day-card.purple-theme{background:var(--purple)}
 .day-card-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
 .day-card-title{font-size:14px;font-weight:700}
 .day-card-na{font-size:12px;background:rgba(255,255,255,.15);padding:4px 10px;border-radius:20px}
@@ -85,6 +108,11 @@ input[type=number]:focus,select:focus{outline:none;border-color:var(--blue);box-
 .info-row{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
 .info-pill{background:rgba(255,255,255,.12);border-radius:20px;padding:5px 10px;font-size:11px;color:rgba(255,255,255,.85)}
 .info-pill strong{color:#fff}
+ 
+/* SOL TAG BADGE */
+.sol-tag{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.18);border-radius:20px;padding:4px 10px;font-size:11px;font-weight:700;color:#fff;margin-bottom:10px}
+ 
+/* KEY POINTS */
 .point{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);align-items:flex-start;font-size:13px;line-height:1.5}
 .point:last-child{border-bottom:none}
 .point-dot{width:6px;height:6px;border-radius:50%;background:var(--navy);flex-shrink:0;margin-top:5px}
@@ -96,10 +124,6 @@ input[type=number]:focus,select:focus{outline:none;border-color:var(--blue);box-
 .oral-vol{font-size:48px;font-weight:700;color:var(--navy);line-height:1}
 .oral-unit{font-size:14px;color:var(--text3);margin-top:4px}
 .oral-label{font-size:12px;font-weight:600;color:var(--text2);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
-.install-banner{background:var(--blue-light);border:1px solid var(--blue);border-radius:var(--radius-sm);padding:10px 14px;margin-bottom:12px;display:flex;align-items:center;gap:10px;cursor:pointer}
-.install-banner-text{flex:1;font-size:12px;color:var(--navy2)}
-.install-banner-text strong{display:block;font-size:13px;margin-bottom:1px}
-.install-banner-btn{font-size:12px;font-weight:700;color:var(--navy);white-space:nowrap}
 </style>
 </head>
 <body>
@@ -114,20 +138,16 @@ input[type=number]:focus,select:focus{outline:none;border-color:var(--blue);box-
       </div>
     </div>
   </div>
-
+ 
   <div class="scroll" id="mainScroll">
     <div id="formSection">
-      <div id="installBanner" style="display:none" class="install-banner" onclick="instalarApp()">
-        <div class="install-banner-text"><strong>📲 Instalar como app</strong>Agregar a pantalla de inicio</div>
-        <div class="install-banner-btn">Instalar →</div>
-      </div>
-
       <div class="steps">
         <div class="step active" id="s1"></div>
         <div class="step" id="s2"></div>
         <div class="step" id="s3"></div>
       </div>
-
+ 
+      <!-- PESOS -->
       <div class="card">
         <div class="card-header">
           <div class="card-icon blue">⚖️</div>
@@ -155,7 +175,8 @@ input[type=number]:focus,select:focus{outline:none;border-color:var(--blue);box-
           </div>
         </div>
       </div>
-
+ 
+      <!-- SODIO -->
       <div class="card">
         <div class="card-header">
           <div class="card-icon red">🩸</div>
@@ -177,7 +198,8 @@ input[type=number]:focus,select:focus{outline:none;border-color:var(--blue);box-
           <div class="hint">Meta habitual: 145 mEq/L</div>
         </div>
       </div>
-
+ 
+      <!-- GLUCOSA Y CARGAS -->
       <div class="card">
         <div class="card-header">
           <div class="card-icon orange">⚡</div>
@@ -206,14 +228,42 @@ input[type=number]:focus,select:focus{outline:none;border-color:var(--blue);box-
           </div>
         </div>
       </div>
+ 
+      <!-- TIPO DE SOLUCIÓN -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon purple">🧴</div>
+          <div><div class="card-title">Tipo de solución</div><div class="card-sub">Elige cómo preparar la mezcla</div></div>
+        </div>
+        <div class="field">
+          <label>SOLUCIÓN BASE</label>
+          <div class="sol-grid">
+            <button class="sol-btn active" id="solBtn1" onclick="setSolucion('personalizada')">
+              <span class="sol-emoji">🔬</span>
+              <span>Dext 50%<br>+ NaCl 17.7%<br>+ Agua bid.</span>
+            </button>
+            <button class="sol-btn" id="solBtn2" onclick="setSolucion('glucosada10')">
+              <span class="sol-emoji">🍬</span>
+              <span>Sol. glucosada<br>al 10%<br>+ NaCl 17.7%</span>
+            </button>
+            <button class="sol-btn" id="solBtn3" onclick="setSolucion('salina09')">
+              <span class="sol-emoji">💧</span>
+              <span>Sol. salina<br>0.9%<br>+ Dext 50%</span>
+            </button>
+          </div>
+          <div class="hint" id="solHint">Mezcla individualizada según el artículo (recomendada)</div>
+        </div>
+      </div>
+ 
       <div style="height:80px"></div>
-    </div>
-
+    </div><!-- /formSection -->
+ 
+    <!-- RESULTS -->
     <div class="results" id="results">
       <div class="section-label">Evaluación</div>
       <div id="alertas"></div>
       <div class="card"><div class="metrics" id="metricas"></div></div>
-
+ 
       <div id="viaOral" style="display:none">
         <div class="section-label">Vía de corrección</div>
         <div class="card">
@@ -232,18 +282,18 @@ input[type=number]:focus,select:focus{outline:none;border-color:var(--blue);box-
           </div>
         </div>
       </div>
-
+ 
       <div id="parenteral" style="display:none">
         <div class="section-label" id="parenteralLabel"></div>
         <div id="planDias"></div>
       </div>
-
+ 
       <div class="section-label">Puntos clave</div>
       <div class="card" id="puntosClave"></div>
       <div style="height:80px"></div>
     </div>
-  </div>
-
+  </div><!-- /scroll -->
+ 
   <div class="fab" id="fabCalc">
     <button class="btn-calc" onclick="calcular()"><span>Calcular manejo</span><span>→</span></button>
   </div>
@@ -251,37 +301,39 @@ input[type=number]:focus,select:focus{outline:none;border-color:var(--blue);box-
     <button class="btn-calc secondary" onclick="volverAForm()">← Nuevo cálculo</button>
   </div>
 </div>
-
+ 
 <script>
 let cargasActivo=false;
-let deferredPrompt=null;
-
-window.addEventListener('beforeinstallprompt',e=>{
-  e.preventDefault();deferredPrompt=e;
-  document.getElementById('installBanner').style.display='flex';
-});
-
-function instalarApp(){
-  if(deferredPrompt){deferredPrompt.prompt();deferredPrompt.userChoice.then(()=>{deferredPrompt=null;document.getElementById('installBanner').style.display='none';});}
-}
-
+let solucionTipo='personalizada';
+ 
 if('serviceWorker' in navigator){
-  window.addEventListener('load',()=>{
-    navigator.serviceWorker.register('sw.js').catch(()=>{});
-  });
+  window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 }
-
+ 
 function setCargas(val){
   cargasActivo=val;
   document.getElementById('btnNo').classList.toggle('active',!val);
   document.getElementById('btnSi').classList.toggle('active',val);
   document.getElementById('cargasField').style.display=val?'block':'none';
 }
-
+ 
+function setSolucion(tipo){
+  solucionTipo=tipo;
+  document.getElementById('solBtn1').className='sol-btn'+(tipo==='personalizada'?' active':'');
+  document.getElementById('solBtn2').className='sol-btn'+(tipo==='glucosada10'?' active':'');
+  document.getElementById('solBtn3').className='sol-btn'+(tipo==='salina09'?' active':'');
+  const hints={
+    personalizada:'Mezcla individualizada según el artículo (recomendada)',
+    glucosada10:'Sol. glucosada 10% como vehículo + NaCl 17.7% para ajustar Na',
+    salina09:'Sol. salina 0.9% (154 mEq/L Na) + Dext 50% para glucosa'
+  };
+  document.getElementById('solHint').textContent=hints[tipo];
+}
+ 
 function r2(n){return Math.round(n*100)/100;}
 function r1(n){return Math.round(n*10)/10;}
 function ri(n){return Math.round(n);}
-
+ 
 function volverAForm(){
   document.getElementById('formSection').style.display='block';
   document.getElementById('results').style.display='none';
@@ -293,7 +345,87 @@ function volverAForm(){
   document.getElementById('s3').className='step';
   document.getElementById('mainScroll').scrollTop=0;
 }
-
+ 
+function calcularComposicion(concNa, volTotal, tGluc, pNac, naInicio){
+  const grGluc=r1(tGluc*(pNac/1000)*1440/1000);
+  let filas=[], nota='';
+ 
+  if(solucionTipo==='personalizada'){
+    // Dext50 + NaCl 17.7% + Agua bidestilada
+    const mlDext50=r1(grGluc/0.5);
+    const mEqNa=r1((concNa*volTotal)/1000);
+    const mlNaCl=r1(mEqNa/3);
+    const mlAgua=r1(volTotal-mlDext50-mlNaCl);
+    if(mlAgua<0) nota='⚠ Volumen de dextrosa excede el total — reducir tasa de glucosa.';
+    filas=[
+      ['Dextrosa al 50%', mlDext50+' mL'],
+      ['NaCl 17.7% (3 mEq/mL)', mlNaCl+' mL'],
+      ['Agua bidestilada', mlAgua>=0?mlAgua+' mL':'— ver nota'],
+    ];
+    return {filas, nota, tema:'navy'};
+  }
+ 
+  if(solucionTipo==='glucosada10'){
+    // Sol glucosada 10% + NaCl 17.7%
+    // Glucosa 10% aporta 100g/L = 0.1g/mL
+    // Necesitamos grGluc gramos => mlGluc10 = grGluc/0.1
+    const mlGluc10=r1(grGluc/0.1);
+    // Na total necesario
+    const mEqNaTotal=r1((concNa*volTotal)/1000);
+    // La sol glucosada 10% no aporta Na, necesitamos todo de NaCl 17.7%
+    const mlNaCl=r1(mEqNaTotal/3);
+    const mlFaltante=r1(volTotal-mlGluc10-mlNaCl);
+    if(mlFaltante<0){
+      nota='⚠ Los volúmenes de sol. glucosada 10% + NaCl superan el total. Considera reducir tasa de glucosa o usar sol. personalizada.';
+    }
+    filas=[
+      ['Sol. glucosada 10%', mlGluc10+' mL'],
+      ['NaCl 17.7% (3 mEq/mL)', mlNaCl+' mL'],
+      ['Agua bidestilada (ajuste)', mlFaltante>=0?mlFaltante+' mL':'— ver nota'],
+    ];
+    return {filas, nota, tema:'green'};
+  }
+ 
+  if(solucionTipo==='salina09'){
+    // Sol salina 0.9% (154 mEq/L Na) + Dext 50%
+    const mlDext50=r1(grGluc/0.5);
+    // Na total necesario
+    const mEqNaTotal=r1((concNa*volTotal)/1000);
+    // Na que aporta la salina 0.9%: 0.154 mEq/mL
+    // Volumen restante para completar = volTotal - mlDext50
+    const volRestante=r1(volTotal-mlDext50);
+    // Na aportado por salina si usamos volRestante
+    const naAportadoPorSalina=r1(volRestante*0.154);
+ 
+    if(naAportadoPorSalina>mEqNaTotal){
+      // La salina aporta más Na del necesario — necesitamos diluir con agua bidestilada
+      // mlSalina * 0.154 = mEqNaTotal => mlSalina = mEqNaTotal / 0.154
+      const mlSalina=r1(mEqNaTotal/0.154);
+      const mlAgua=r1(volTotal-mlDext50-mlSalina);
+      if(mlAgua<0) nota='⚠ Volumen calculado negativo. Considera solución personalizada.';
+      filas=[
+        ['Dextrosa al 50%', mlDext50+' mL'],
+        ['Sol. salina 0.9%', mlSalina+' mL'],
+        ['Agua bidestilada (ajuste)', mlAgua>=0?mlAgua+' mL':'— ver nota'],
+      ];
+    } else {
+      // La salina no aporta suficiente Na — agregar NaCl 17.7%
+      const mlSalina=r1(volRestante);
+      const naSalinaSola=r1(mlSalina*0.154);
+      const naExtra=r1(mEqNaTotal-naSalinaSola);
+      const mlNaCl=r1(naExtra/3);
+      const ajuste=r1(volTotal-mlDext50-mlSalina-mlNaCl);
+      if(Math.abs(ajuste)>2) nota='⚠ Verificar volúmenes — diferencia de '+Math.abs(ajuste)+' mL.';
+      filas=[
+        ['Dextrosa al 50%', mlDext50+' mL'],
+        ['Sol. salina 0.9%', mlSalina+' mL'],
+        ['NaCl 17.7% adicional', mlNaCl>0?mlNaCl+' mL':'No necesario'],
+      ];
+    }
+    return {filas, nota, tema:'purple'};
+  }
+}
+ 
 function calcular(){
   const pNac=parseFloat(document.getElementById('pNac').value);
   const pAct=parseFloat(document.getElementById('pAct').value);
@@ -302,11 +434,11 @@ function calcular(){
   const naObj=parseFloat(document.getElementById('naObj').value)||145;
   const tGluc=parseFloat(document.getElementById('tGluc').value)||5;
   const volCargas=cargasActivo?parseFloat(document.getElementById('volCargas').value)||0:0;
-
+ 
   if(!pNac||!pAct||!edad||!naAct){alert('Completa todos los campos requeridos.');return;}
   if(pAct>pNac){alert('El peso actual no puede superar el peso de nacimiento.');return;}
   if(naAct<145){alert('Na sérico debe ser ≥ 145 mEq/L.');return;}
-
+ 
   document.getElementById('s1').className='step done';
   document.getElementById('s2').className='step done';
   document.getElementById('s3').className='step active';
@@ -316,7 +448,7 @@ function calcular(){
   document.getElementById('fabVolver').style.display='block';
   document.getElementById('backBtn').style.display='flex';
   document.getElementById('mainScroll').scrollTop=0;
-
+ 
   const perdidaPct=(pNac-pAct)/pNac;
   const perdidaPctDisp=ri(perdidaPct*100);
   const deficitMl=pNac-pAct;
@@ -324,13 +456,20 @@ function calcular(){
   const naDiff=naAct-naObj;
   const diasCorreccion=Math.ceil(naDiff/12);
   let pParaFormula=edad>=7?pNac:pNac*(1-Math.min(perdidaPct,0.10));
-
+ 
+  // ALERTAS
   let alertasHtml='';
-  if(naAct>=180) alertasHtml+=`<div class="alert danger"><div class="alert-icon">🚨</div><div class="alert-body"><strong>Na ≥ 180 mEq/L — Hipernatremia severa</strong><span>Corrección en múltiples días obligatoria. Vigilancia neurológica estrecha.</span></div></div>`;
+  if(naAct>=180) alertasHtml+=`<div class="alert danger"><div class="alert-icon">🚨</div><div class="alert-body"><strong>Na ≥ 180 mEq/L — Hipernatremia severa</strong><span>Corrección en múltiples días obligatoria.</span></div></div>`;
   else if(naAct>=160) alertasHtml+=`<div class="alert danger"><div class="alert-icon">⚠️</div><div class="alert-body"><strong>Na ≥ 160 mEq/L — Vía parenteral</strong><span>Riesgo de complicaciones neurológicas y vasculares.</span></div></div>`;
   if(perdidaPctDisp>=15) alertasHtml+=`<div class="alert warn"><div class="alert-icon">⚠️</div><div class="alert-body"><strong>Pérdida de peso ≥ 15%</strong><span>Valorar estado de choque al ingreso.</span></div></div>`;
+ 
+  // Advertencia solina 0.9% si Na muy alto
+  if(solucionTipo==='salina09'&&naAct>160){
+    alertasHtml+=`<div class="alert warn"><div class="alert-icon">💡</div><div class="alert-body"><strong>Sol. salina 0.9% con Na elevado</strong><span>La salina aporta 154 mEq/L — se calculará la dilución necesaria. Verificar resultado.</span></div></div>`;
+  }
   document.getElementById('alertas').innerHTML=alertasHtml;
-
+ 
+  // MÉTRICAS
   document.getElementById('metricas').innerHTML=`
     <div class="metric"><div class="metric-label">Pérdida peso</div><div class="metric-val">${perdidaPctDisp}<span class="metric-unit">%</span></div></div>
     <div class="metric"><div class="metric-label">Déficit</div><div class="metric-val">${ri(deficitMl)}<span class="metric-unit">mL</span></div></div>
@@ -338,88 +477,98 @@ function calcular(){
     <div class="metric"><div class="metric-label">Días corrección</div><div class="metric-val">${diasCorreccion}<span class="metric-unit">día${diasCorreccion>1?'s':''}</span></div></div>
     <div class="metric full"><div class="metric-label">Proporción agua corporal</div><div class="metric-val">${r2(propAgua)}<span class="metric-unit"> (0.75 − ${r2(perdidaPct)})</span></div></div>
   `;
-
+ 
+  // VÍA ORAL
   if(naAct<160){
     document.getElementById('viaOral').style.display='block';
     document.getElementById('parenteral').style.display='none';
     const reqBase=edad>=7?150:Math.min(80+(edad-1)*10,150);
     document.getElementById('oralVol').textContent=ri(reqBase*(pNac/1000));
-  } else {
-    document.getElementById('viaOral').style.display='none';
-    document.getElementById('parenteral').style.display='block';
-    document.getElementById('parenteralLabel').textContent=`Plan parenteral · ${diasCorreccion} día${diasCorreccion>1?'s':''} de corrección`;
-
-    let planHtml='';
-    if(diasCorreccion>1) planHtml+=`<div class="alert info"><div class="alert-icon">ℹ️</div><div class="alert-body"><strong>Corrección en ${diasCorreccion} días</strong><span>Máx 12 mEq/L/día (0.5 mEq/L/h). Recalcular cada 24 h.</span></div></div>`;
-
-    let naInicio=naAct;
-    for(let dia=1;dia<=diasCorreccion;dia++){
-      const naFin=Math.max(naInicio-12,naObj);
-      const agLib=r1((12*pParaFormula*propAgua)/naInicio);
-      const edadDia=Math.min(edad+(dia-1),30);
-      const reqBase=edadDia>=7?150:Math.min(80+(edadDia-1)*10,150);
-      const reqVol=ri(reqBase*(pNac/1000));
-      const defDia=ri(deficitMl/diasCorreccion);
-      let volTotal=reqVol+defDia-(dia===1?volCargas:0);
-      if(volTotal<reqVol) volTotal=reqVol;
-      volTotal=ri(volTotal);
-      const pctAgLib=r2((agLib/volTotal)*100);
-      const concNa=r1(naInicio*(100-pctAgLib)/100);
-      const mEqNa=r1((concNa*volTotal)/1000);
-      const mlNaCl=r1(mEqNa/3);
-      const grGluc=r1(tGluc*(pNac/1000)*1440/1000);
-      const mlDext50=r1(grGluc/0.5);
-      const mlAgua=r1(volTotal-mlDext50-mlNaCl);
-      const propAgLib=r2(1-(concNa/naInicio));
-      const tasaInf=r1(volTotal/24);
-      const osm=ri(2*concNa);
-
-      planHtml+=`
-        <div class="day-card">
-          <div class="day-card-header">
-            <div class="day-card-title">Día ${dia}${diasCorreccion>1?' de '+diasCorreccion:''}</div>
-            <div class="day-card-na">${ri(naInicio)} → ${ri(naFin)} mEq/L</div>
-          </div>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px">
-            <div class="formula-row"><strong>Agua libre</strong><div class="formula-val">${agLib} mL</div><div style="font-size:11px;opacity:.7;margin-top:2px">${pctAgLib}% del volumen</div></div>
-            <div class="formula-row"><strong>Volumen 24 h</strong><div class="formula-val">${volTotal} mL</div><div style="font-size:11px;opacity:.7;margin-top:2px">${tasaInf} mL/h</div></div>
-          </div>
-          <div class="formula-row" style="margin-bottom:8px">
-            <strong>Na en solución (Fórmula 2)</strong>
-            ${ri(naInicio)} × (100 − ${pctAgLib}) ÷ 100 = <span style="font-size:16px;font-weight:700;color:#fff">${concNa} mEq/L</span>
-            &nbsp;· Verif: 1−(${concNa}÷${ri(naInicio)})=${propAgLib} ✓
-          </div>
-          <div style="background:rgba(255,255,255,.08);border-radius:10px;padding:12px 14px">
-            <div style="font-size:11px;font-weight:700;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px">Composición de la mezcla</div>
-            <table class="sol-table">
-              <tr><td>Dextrosa al 50%</td><td>${mlDext50} mL</td></tr>
-              <tr><td>NaCl 17.7% (3 mEq/mL)</td><td>${mlNaCl} mL</td></tr>
-              <tr><td>Agua bidestilada</td><td>${mlAgua>=0?mlAgua+' mL':'— ver nota'}</td></tr>
-              <tr class="total-row"><td>Total para 24 h</td><td>${volTotal} mL</td></tr>
-            </table>
-          </div>
-          <div class="info-row">
-            <div class="info-pill"><strong>Na sol:</strong> ${concNa} mEq/L</div>
-            <div class="info-pill"><strong>Osm:</strong> ${osm} mOsm/L</div>
-            <div class="info-pill"><strong>Tasa:</strong> ${tasaInf} mL/h</div>
-          </div>
-          ${mlAgua<0?`<div style="margin-top:8px;background:rgba(255,200,0,.15);border-radius:8px;padding:8px 10px;font-size:11px;color:rgba(255,220,100,.9)">⚠ Volumen dextrosa excede el total — reducir tasa de glucosa.</div>`:''}
-        </div>`;
-      naInicio=naFin;
-    }
-    document.getElementById('planDias').innerHTML=planHtml;
+    document.getElementById('puntosClave').innerHTML=puntosClaveHTML();
+    return;
   }
-
-  document.getElementById('puntosClave').innerHTML=`
+ 
+  // PARENTERAL
+  document.getElementById('viaOral').style.display='none';
+  document.getElementById('parenteral').style.display='block';
+  document.getElementById('parenteralLabel').textContent=`Plan parenteral · ${diasCorreccion} día${diasCorreccion>1?'s':''} de corrección`;
+ 
+  const solNombres={personalizada:'Dext 50% + NaCl 17.7% + Agua bid.',glucosada10:'Sol. glucosada 10% + NaCl 17.7%',salina09:'Sol. salina 0.9% + Dext 50%'};
+  const solEmojis={personalizada:'🔬',glucosada10:'🍬',salina09:'💧'};
+  const solTemas={personalizada:'navy',glucosada10:'green',salina09:'purple'};
+ 
+  let planHtml='';
+  if(diasCorreccion>1) planHtml+=`<div class="alert info"><div class="alert-icon">ℹ️</div><div class="alert-body"><strong>Corrección en ${diasCorreccion} días</strong><span>Máx 12 mEq/L/día (0.5 mEq/L/h). Recalcular cada 24 h con Na y peso actuales.</span></div></div>`;
+ 
+  let naInicio=naAct;
+  for(let dia=1;dia<=diasCorreccion;dia++){
+    const naFin=Math.max(naInicio-12,naObj);
+    const agLib=r1((12*pParaFormula*propAgua)/naInicio);
+    const edadDia=Math.min(edad+(dia-1),30);
+    const reqBase=edadDia>=7?150:Math.min(80+(edadDia-1)*10,150);
+    const reqVol=ri(reqBase*(pNac/1000));
+    const defDia=ri(deficitMl/diasCorreccion);
+    let volTotal=reqVol+defDia-(dia===1?volCargas:0);
+    if(volTotal<reqVol) volTotal=reqVol;
+    volTotal=ri(volTotal);
+    const pctAgLib=r2((agLib/volTotal)*100);
+    const concNa=r1(naInicio*(100-pctAgLib)/100);
+    const propAgLib=r2(1-(concNa/naInicio));
+    const tasaInf=r1(volTotal/24);
+    const osm=ri(2*concNa);
+    const tema=solTemas[solucionTipo];
+ 
+    const comp=calcularComposicion(concNa,volTotal,tGluc,pNac,naInicio);
+    let filasHtml=comp.filas.map(f=>`<tr><td>${f[0]}</td><td>${f[1]}</td></tr>`).join('');
+ 
+    planHtml+=`
+      <div class="day-card ${tema}-theme">
+        <div class="day-card-header">
+          <div class="day-card-title">Día ${dia}${diasCorreccion>1?' de '+diasCorreccion:''}</div>
+          <div class="day-card-na">${ri(naInicio)} → ${ri(naFin)} mEq/L</div>
+        </div>
+        <div class="sol-tag">${solEmojis[solucionTipo]} ${solNombres[solucionTipo]}</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px">
+          <div class="formula-row"><strong>Agua libre</strong><div class="formula-val">${agLib} mL</div><div style="font-size:11px;opacity:.7;margin-top:2px">${pctAgLib}% del volumen</div></div>
+          <div class="formula-row"><strong>Volumen 24 h</strong><div class="formula-val">${volTotal} mL</div><div style="font-size:11px;opacity:.7;margin-top:2px">${tasaInf} mL/h</div></div>
+        </div>
+        <div class="formula-row" style="margin-bottom:8px">
+          <strong>Na en solución (Fórmula 2)</strong>
+          ${ri(naInicio)} × (100−${pctAgLib}) ÷ 100 = <span style="font-size:16px;font-weight:700;color:#fff">${concNa} mEq/L</span>
+          &nbsp;· Verif: 1−(${concNa}÷${ri(naInicio)})=${propAgLib} ✓
+        </div>
+        <div style="background:rgba(255,255,255,.08);border-radius:10px;padding:12px 14px">
+          <div style="font-size:11px;font-weight:700;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px">Composición de la mezcla</div>
+          <table class="sol-table">
+            ${filasHtml}
+            <tr class="total-row"><td>Total para 24 h</td><td>${volTotal} mL</td></tr>
+          </table>
+        </div>
+        <div class="info-row">
+          <div class="info-pill"><strong>Na sol:</strong> ${concNa} mEq/L</div>
+          <div class="info-pill"><strong>Osm:</strong> ${osm} mOsm/L</div>
+          <div class="info-pill"><strong>Tasa:</strong> ${tasaInf} mL/h</div>
+        </div>
+        ${comp.nota?`<div style="margin-top:8px;background:rgba(255,200,0,.15);border-radius:8px;padding:8px 10px;font-size:11px;color:rgba(255,220,100,.95)">${comp.nota}</div>`:''}
+      </div>`;
+    naInicio=naFin;
+  }
+  document.getElementById('planDias').innerHTML=planHtml;
+  document.getElementById('puntosClave').innerHTML=puntosClaveHTML();
+}
+ 
+function puntosClaveHTML(){
+  return `
     <div class="point"><div class="point-dot"></div><div><strong>Control cada 24 h</strong><span> — Na sérico + peso. Recalcular con valores actuales.</span></div></div>
     <div class="point"><div class="point-dot"></div><div><strong>Velocidad máxima:</strong><span> 0.5 mEq/L/h (12 mEq/L/día). No exceder.</span></div></div>
     <div class="point"><div class="point-dot"></div><div><strong>Choque al ingreso:</strong><span> carga 10 mL/kg SF; si Na conocido, solución con Na 20 mEq/L menos que el sérico.</span></div></div>
     <div class="point"><div class="point-dot"></div><div><strong>No corregir acidosis</strong><span> con bicarbonato — cede con rehidratación.</span></div></div>
     <div class="point"><div class="point-dot"></div><div><strong>Vía oral (Na &lt; 160):</strong><span> leche humana o fórmula. Nunca agua estéril oral.</span></div></div>
-    <div class="point"><div class="point-dot"></div><div><strong>Agua bidestilada:</strong><span> solo como vehículo de mezcla — nunca sola.</span></div></div>
+    <div class="point"><div class="point-dot"></div><div><strong>Sol. glucosada 5–10%:</strong><span> no participan en osmolaridad sérica una vez infundidas.</span></div></div>
     <div class="point"><div class="point-dot"></div><div><strong>Osmolaridad sérica:</strong><span> 2(Na+K) + BUN/2.8 + Glucemia/18</span></div></div>
   `;
 }
 </script>
 </body>
 </html>
+ 
